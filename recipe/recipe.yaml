@@ -1,0 +1,56 @@
+schema_version: 1
+
+context:
+  version: "15.0.2"
+
+package:
+  name: coloredlogs
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/c/coloredlogs/coloredlogs-${{ version }}.tar.gz
+  sha256: c84a74f0db021a6af3a22bd99f545b1123cd9a8c35f04935c2eae2c7d5d4f4f8
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+  python:
+    entry_points:
+      - coloredlogs = coloredlogs.cli:main
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - setuptools
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - humanfriendly >=10.1
+
+tests:
+  - python:
+      imports:
+        - coloredlogs
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+  - requirements:
+      run:
+        - pip
+        - python ${{ python_min }}.*
+    script:
+      - coloredlogs --help
+
+about:
+  summary: Colored terminal output for Python's logging module
+  license: MIT
+  license_file: LICENSE.txt
+  homepage: https://coloredlogs.readthedocs.io
+
+extra:
+  recipe-maintainers:
+    - ocefpaf
+    - andfoy
+    - ccordoba12
